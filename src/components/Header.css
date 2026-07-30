@@ -70,6 +70,38 @@
   background: #1d4ed8;
 }
 
+.header__auth {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header__user {
+  font-size: 13px;
+  color: #9ca3af;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header__logout {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #e5e7eb;
+  background: transparent;
+  border: 1px solid #4b5563;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.header__logout:hover {
+  color: #ffffff;
+  background: #374151;
+  border-color: #6b7280;
+}
+
 @media (max-width: 600px) {
   .header {
     justify-content: center;

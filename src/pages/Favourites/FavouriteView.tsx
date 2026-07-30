@@ -1,5 +1,6 @@
 // Interfaz de Favourites.
 
+import { Link } from 'react-router-dom'
 import BookCard from '../../components/BookCard/BookCard'
 import { useFavouritesViewModel } from './useFavouritesViewModel'
 import './FavouriteView.css'
@@ -22,9 +23,15 @@ function FavouriteView() {
       )}
 
       {isEmpty && (
-        <p className="favourites__empty">
-          No favourites yet. Search for a book and tap Favourite to keep it here.
-        </p>
+        <div className="favourites__empty">
+          <p className="favourites__empty-text">
+            No favourites yet. Search for a book and tap Favourite to keep it
+            here.
+          </p>
+          <Link className="favourites__empty-action" to="/">
+            Add your first book
+          </Link>
+        </div>
       )}
 
       <ul className="favourites__grid">

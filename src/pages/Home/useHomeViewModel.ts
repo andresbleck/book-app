@@ -1,7 +1,7 @@
 // Estado y acciones de React para Home.
 
 import { useCallback, useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   deleteFavourite,
   getBooks,
@@ -9,12 +9,20 @@ import {
   loadFavouriteIds,
   saveFavourite,
 } from './HomeModel'
+import { useAuth } from '../../context/AuthContext'
 import type { Book } from '../../types/book'
 
 export function useHomeViewModel() {
   // La query vive en la URL (?q=...), donde la escribe el buscador del Header.
   const [searchParams] = useSearchParams()
   const query = searchParams.get('q')?.trim() ?? ''
+
+  // location.key cambia en cada navegación, incluso al pulsar un enlace hacia
+  // la ruta en la que ya estás: es lo que permite que "Home" recargue.
+  const { key: navigationKey } = useLocation()
+
+  const { user } = useAuth()
+  const navigate = useNavigate()
 
   const [books, setBooks] = useState<Book[]>([])
   const [loading, setLoading] = useState(false)
@@ -60,12 +68,18 @@ export function useHomeViewModel() {
     return () => {
       cancelled = true
     }
-  }, [query])
+  }, [query, navigationKey])
 
   useEffect(() => {
+    // Sin sesión no hay favoritos que marcar.
+    if (!user) {
+      setFavouriteIds(new Set())
+      return
+    }
+
     let cancelled = false
 
-    loadFavouriteIds()
+    loadFavouriteIds(user.uid)
       .then((ids) => {
         if (!cancelled) {
           setFavouriteIds(new Set(ids))
@@ -80,16 +94,22 @@ export function useHomeViewModel() {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [user])
 
   const toggleFavourite = useCallback(async (book: Book) => {
+    // Guardar favoritos exige sesión: sin ella, al formulario de acceso.
+    if (!user) {
+      navigate('/auth')
+      return
+    }
+
     const wasFavourite = favouriteIds.has(book.id)
 
     try {
       if (wasFavourite) {
-        await deleteFavourite(book.id)
+        await deleteFavourite(user.uid, book.id)
       } else {
-        await saveFavourite(book)
+        await saveFavourite(user.uid, book)
       }
 
       setFavouriteIds((current) => {
@@ -110,7 +130,7 @@ export function useHomeViewModel() {
           : 'No se pudo actualizar los favoritos.',
       )
     }
-  }, [favouriteIds])
+  }, [favouriteIds, navigate, user])
 
   return { query, books, loading, error, favouriteIds, toggleFavourite }
 }

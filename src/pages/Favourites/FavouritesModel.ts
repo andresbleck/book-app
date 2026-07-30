@@ -4,35 +4,38 @@
 // dependan de él: si mañana cambia la base de datos, solo cambia el servicio.
 
 import {
-  addFavouriteBook,
+  addFavourite,
   getFavourites,
-  removeFavouriteBook,
+  removeFavourite,
 } from '../../services/firebaseService'
 import type { Book } from '../../types/book'
 
 /**
- * Devuelve los libros guardados en favoritos.
+ * Devuelve los libros guardados en favoritos por el usuario indicado.
  *
  * Los errores se propagan desde el servicio.
  */
-export async function loadFavourites(): Promise<Book[]> {
-  return getFavourites()
+export async function loadFavourites(userId: string): Promise<Book[]> {
+  return getFavourites(userId)
 }
 
 /**
- * Guarda un libro en favoritos.
+ * Guarda un libro en los favoritos del usuario indicado.
  *
  * Los errores se propagan desde el servicio.
  */
-export async function saveFavourite(book: Book): Promise<void> {
-  await addFavouriteBook(book)
+export async function saveFavourite(userId: string, book: Book): Promise<void> {
+  await addFavourite(userId, book)
 }
 
 /**
- * Elimina de favoritos el libro con el id indicado.
+ * Elimina de los favoritos del usuario el libro con el id indicado.
  *
  * Los errores se propagan desde el servicio.
  */
-export async function deleteFavourite(bookId: string): Promise<void> {
-  await removeFavouriteBook(bookId)
+export async function deleteFavourite(
+  userId: string,
+  bookId: string,
+): Promise<void> {
+  await removeFavourite(userId, bookId)
 }
