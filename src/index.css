@@ -1,0 +1,11 @@
+:root {
+  /* Tamaño estándar de las cards de libro: única fuente de verdad,
+     compartida por la card y por la retícula que las coloca. */
+  --book-card-width: 180px;
+  --book-card-height: 412px;
+  --book-card-cover-height: 240px;
+}
+
+body {
+  margin: 0;
+}

@@ -1,0 +1,44 @@
+.home {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  font-family: system-ui, sans-serif;
+}
+
+.home__title {
+  margin: 0 0 20px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.home__status {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.home__error {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+.home__grid {
+  display: grid;
+  /* Columnas de ancho fijo: las cards nunca se estiran. */
+  grid-template-columns: repeat(auto-fill, var(--book-card-width));
+  justify-content: center;
+  gap: 24px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home__item {
+  display: flex;
+}

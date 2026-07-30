@@ -1,0 +1,141 @@
+.book-card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: var(--book-card-width);
+  height: var(--book-card-height);
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.05);
+  font-family: system-ui, sans-serif;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.12);
+}
+
+.book-card__cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 var(--book-card-cover-height);
+  height: var(--book-card-cover-height);
+  background: #f3f4f6;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.book-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-card__no-cover {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.book-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px 12px 8px;
+}
+
+.book-card__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #111827;
+
+  /* Recorta a dos líneas con elipsis y reserva siempre ese alto, de modo que
+     los títulos de una línea no desplacen al autor ni a la fila de metadatos. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: calc(1.35em * 2);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.book-card__author {
+  margin: 0;
+  font-size: 13px;
+  color: #6b7280;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  min-width: 0;
+}
+
+.book-card__year {
+  font-size: 12px;
+  color: #9ca3af;
+  flex-shrink: 0;
+}
+
+.book-card__category {
+  padding: 2px 8px;
+  font-size: 11px;
+  color: #3730a3;
+  background: #eef2ff;
+  border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-card__favourite {
+  margin: 0 12px 12px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #4b5563;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.book-card__favourite:hover {
+  color: #be123c;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+.book-card__favourite--active {
+  color: #be123c;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+.book-card__favourite--active:hover {
+  background: #ffe4e6;
+  border-color: #fda4af;
+}
